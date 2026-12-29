@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATS Pro – Complete Workflow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #e0e7ff;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #0ea5e9;
+            --purple: #8b5cf6;
+            --teal: #14b8a6;
+            --dark: #0f172a;
+            --text: #334155;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --bg: #f8fafc;
+            --card: #fff;
+            --radius: 12px;
+            --shadow: 0 4px 20px rgba(0, 0, 0, .08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            color: #fff;
+            padding: 32px 48px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '🔄';
+            position: absolute;
+            right: 48px;
+            top: 20px;
+            font-size: 120px;
+            opacity: .1;
+        }
+
+        .header h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 17px;
+            opacity: .9;
+            max-width: 700px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 48px 48px;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 16px;
+        }
+
+        .nav-tab {
+            padding: 10px 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all .2s;
+            color: var(--muted);
+        }
+
+        .nav-tab:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .nav-tab.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 48px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title .icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            background: var(--primary-light);
+        }
+
+        /* Flow Diagram */
+        .flow-diagram {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+        }
+
+        .flow-container {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-width: fit-content;
+            padding: 20px 0;
+        }
+
+        .flow-step {
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            min-width: 200px;
+            text-align: center;
+            position: relative;
+            transition: all .3s;
+        }
+
+        .flow-step:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+            border-color: var(--primary);
+        }
+
+        .flow-step.role-admin {
+            border-color: #4f46e5;
+            background: linear-gradient(135deg, #e0e7ff, #fff);
+        }
+
+        .flow-step.role-bde {
+            border-color: #db2777;
+            background: linear-gradient(135deg, #fce7f3, #fff);
+        }
+
+        .flow-step.role-dept {
+            border-color: #f59e0b;
+            background: linear-gradient(135deg, #fef3c7, #fff);
+        }
+
+        .flow-step.role-tl {
+            border-color: #10b981;
+            background: linear-gradient(135deg, #d1fae5, #fff);
+        }
+
+        .flow-step.role-stl {
+            border-color: #f59e0b;
+            background: linear-gradient(135deg, #fef3c7, #fff);
+        }
+
+        .flow-step.role-rec {
+            border-color: #0ea5e9;
+            background: linear-gradient(135deg, #e0f2fe, #fff);
+        }
+
+        .flow-step.role-cand {
+            border-color: #db2777;
+            background: linear-gradient(135deg, #fce7f3, #fff);
+        }
+
+        .flow-step.role-client {
+            border-color: #0891b2;
+            background: linear-gradient(135deg, #ecfeff, #fff);
+        }
+
+        .flow-step.role-system {
+            border-color: var(--muted);
+            background: linear-gradient(135deg, #f1f5f9, #fff);
+        }
+
+        .flow-step-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .flow-step-title {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+
+        .flow-step-desc {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+
+        .flow-arrow {
+            font-size: 24px;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        /* Pipeline Stages */
+        .pipeline-container {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 20px 0;
+            margin: 20px 0;
+        }
+
+        .pipeline-stage {
+            min-width: 180px;
+            background: var(--card);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .pipeline-stage-header {
+            font-weight: 700;
+            font-size: 13px;
+            margin-bottom: 12px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            color: #fff;
+        }
+
+        .pipeline-stage-content {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        /* Card Grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 .icon {
+            font-size: 20px;
+        }
+
+        .card ul {
+            list-style: none;
+            font-size: 14px;
+        }
+
+        .card ul li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .card ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        /* Process Steps */
+        .process-steps {
+            counter-reset: step;
+            list-style: none;
+        }
+
+        .process-steps li {
+            counter-increment: step;
+            display: flex;
+            gap: 20px;
+            margin-bottom: 24px;
+            align-items: flex-start;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .process-steps li::before {
+            content: counter(step);
+            min-width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .process-steps li strong {
+            display: block;
+            font-size: 16px;
+            margin-bottom: 6px;
+            color: var(--dark);
+        }
+
+        .process-steps li p {
+            font-size: 14px;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Feature List */
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .feature-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            background: var(--primary-light);
+            flex-shrink: 0;
+        }
+
+        .feature-content h4 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--dark);
+        }
+
+        .feature-content p {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+
+        /* Alert */
+        .alert {
+            padding: 16px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 24px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .alert-info {
+            background: #e0f2fe;
+            border-left: 4px solid var(--info);
+            color: #0c4a6e;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            border-left: 4px solid var(--success);
+            color: #064e3b;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            margin: 2px;
+        }
+
+        .badge-admin {
+            background: #e0e7ff;
+            color: #4338ca;
+        }
+
+        .badge-bde {
+            background: #fce7f3;
+            color: #be185d;
+        }
+
+        .badge-dept {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-tl {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-stl {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-rec {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .badge-cand {
+            background: #fce7f3;
+            color: #be185d;
+        }
+
+        .badge-client {
+            background: #ecfeff;
+            color: #0891b2;
+        }
+
+        /* Code */
+        code {
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-family: 'Courier New', monospace;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 32px;
+            color: var(--muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+            margin-top: 48px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 24px 24px;
+            }
+
+            .header {
+                padding: 24px;
+            }
+
+            .flow-container {
+                flex-direction: column;
+            }
+
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>🔄 ATS Pro Complete Workflow</h1>
+        <p>Comprehensive workflow documentation covering all functionalities, roles, processes, and system interactions
+            in the Applicant Tracking System.</p>
+    </div>
+
+    <div class="container">
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <div class="nav-tab active" onclick="showTab('overview')">📊 Overview</div>
+            <div class="nav-tab" onclick="showTab('end-to-end')">🔄 End-to-End Flow</div>
+            <div class="nav-tab" onclick="showTab('roles')">👥 Role Workflows</div>
+            <div class="nav-tab" onclick="showTab('pipeline')">🎯 Pipeline Stages</div>
+            <div class="nav-tab" onclick="showTab('features')">✨ Features & Functions</div>
+            <div class="nav-tab" onclick="showTab('system')">⚙️ System Flow</div>
+        </div>
+
+        <!-- Tab: Overview -->
+        <div id="overview" class="tab-content active">
+            <div class="section">
+                <div class="section-title">
+                    <div class="icon">📊</div> System Overview
+                </div>
+                <div class="alert alert-info">
+                    <span>ℹ️</span>
+                    <span><strong>ATS Pro</strong> is a comprehensive Applicant Tracking System that manages the
+                        complete recruitment lifecycle from client requirement to candidate joining. The system supports
+                        8 distinct user roles, each with specific permissions and workflows.</span>
+                </div>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <h3><span class="icon">👥</span> User Roles</h3>
+                        <ul>
+                            <li><span class="badge badge-admin">Admin</span> - Full system access</li>
+                            <li><span class="badge badge-bde">BDE</span> - Client & job management</li>
+                            <li><span class="badge badge-dept">Dept Head</span> - Department oversight</li>
+                            <li><span class="badge badge-tl">Team Lead</span> - Team management</li>
+                            <li><span class="badge badge-stl">Senior TL</span> - Quality verification</li>
+                            <li><span class="badge badge-rec">Recruiter</span> - Candidate sourcing</li>
+                            <li><span class="badge badge-cand">Candidate</span> - Self-service portal</li>
+                            <li><span class="badge badge-client">Client</span> - Requirement & feedback</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3><span class="icon">🎯</span> Core Processes</h3>
+                        <ul>
+                            <li>Client requirement submission</li>
+                            <li>Job creation & assignment</li>
+                            <li>Candidate sourcing & profiling</li>
+                            <li>Pipeline stage management</li>
+                            <li>Interview scheduling</li>
+                            <li>Quality verification</li>
+                            <li>Client feedback & approval</li>
+                            <li>Offer management & joining</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3><span class="icon">📈</span> Key Features</h3>
+                        <ul>
+                            <li>Role-based dashboards</li>
+                            <li>Kanban pipeline view</li>
+                            <li>Real-time notifications</li>
+                            <li>Interview calendar</li>
+                            <li>Analytics & reports</li>
+                            <li>Activity logging</li>
+                            <li>Document management</li>
+                            <li>Secure Dept Collaboration</li>
+                            <li>Multi-stage approval</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: End-to-End Flow -->
+        <div id="end-to-end" class="tab-content">
+            <div class="section">
+                <div class="section-title">
+                    <div class="icon">🔄</div> Complete Recruitment Workflow
+                </div>
+
+                <div class="flow-diagram">
+                    <div class="flow-container">
+                        <div class="flow-step role-client">
+                            <div class="flow-step-icon">🏦</div>
+                            <div class="flow-step-title">Client</div>
+                            <div class="flow-step-desc">Posts job requirement via Client Portal</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step role-bde">
+                            <div class="flow-step-icon">🤝</div>
+                            <div class="flow-step-title">BDE</div>
+                            <div class="flow-step-desc">Creates job in ATS, validates details</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step role-dept">
+                            <div class="flow-step-icon">🏢</div>
+                            <div class="flow-step-title">Dept Head</div>
+                            <div class="flow-step-desc">Assigns job to Team Lead</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step role-tl">
+                            <div class="flow-step-icon">👔</div>
+                            <div class="flow-step-title">Team Lead</div>
+                            <div class="flow-step-desc">Assigns job to Recruiter</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step role-rec">
+                            <div class="flow-step-icon">🔍</div>
+                            <div class="flow-step-title">Recruiter</div>
+                            <div class="flow-step-desc">Sources & adds candidates</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step role-tl">
+                            <div class="flow-step-icon">👔</div>
+                            <div class="flow-step-title">Team Lead</div>
+                            <div class="flow-step-desc">Reviews & consolidates</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step role-stl">
+                            <div class="flow-step-icon">⭐</div>
+                            <div class="flow-step-title">Senior TL</div>
+                            <div class="flow-step-desc">Quality verification</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step role-client">
+                            <div class="flow-step-icon">🏦</div>
+                            <div class="flow-step-title">Client</div>
+                            <div class="flow-step-desc">Reviews & provides feedback</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📋 Detailed Process Steps</h3>
+                    <ol class="process-steps">
+                        <li>
+                            <div>
+                                <strong>Client Requirement Submission</strong>
+                                <p>Client logs into <code>/dashboard/client.php</code> and posts a new job requirement
+                                    with details like title, description, experience, salary range, and deadline. The
+                                    system creates a job record with status "open".</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>BDE Job Creation & Multi-Dept Assignment</strong>
+                                <p>BDE receives notification and accesses <code>/pages/jobs.php</code> to create the
+                                    job. Using a searchable <strong>Select2 multi-select</strong>, BDE can assign the
+                                    job to multiple departments simultaneously. System automatically creates
+                                    collaboration records for secondary departments. System triggers notifications to
+                                    all assigned Department Heads.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Job Editing & Synchronization</strong>
+                                <p>Admins and BDEs can edit any job detail at any time. Updating department assignments
+                                    automatically synchronizes the <code>jobs</code> and <code>job_collaborations</code>
+                                    tables, ensuring recruiter access and management oversight are dynamically updated.
+                                </p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Department Assignment</strong>
+                                <p>Department Head views the job in <code>/dashboard/department.php</code>, reviews
+                                    requirements, and assigns it to a Team Lead. System applies department-wise access
+                                    control and notifies the assigned Team Lead.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Team Lead Assignment</strong>
+                                <p>Team Lead accesses <code>/dashboard/teamlead.php</code>, reviews the job, and assigns
+                                    it to a Recruiter using the job assignment feature. System creates
+                                    <code>job_assignments</code> record linking job, teamlead, and recruiter.
+                                </p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Recruiter Sourcing</strong>
+                                <p>Recruiter sees the job in <code>/dashboard/recruiter.php</code> and starts sourcing
+                                    candidates. Uses <code>/pages/candidates.php</code> to add candidates with complete
+                                    profiles (skills, experience, CTC, resume). System creates candidate record and
+                                    links to job.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Pipeline Movement</strong>
+                                <p>Recruiter moves candidates through pipeline stages using Kanban board or
+                                    <code>/pages/pipeline.php</code>. Updates stage via
+                                    <code>/modules/pipeline.php</code>
+                                    with comments, interview dates, and status. System logs activity and sends
+                                    notifications.
+                                </p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Team Lead Review</strong>
+                                <p>Team Lead monitors recruiter pipelines, reviews candidate submissions, provides
+                                    feedback, and consolidates data. Can move candidates to next stage or request
+                                    corrections. System tracks all review actions.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Senior TL Verification</strong>
+                                <p>Senior TL accesses <code>/dashboard/seniortl.php</code> and reviews Verification
+                                    Queue. Validates candidate quality, compensation fit, and cultural match. Approves
+                                    or rejects candidates before client submission. System updates verification status.
+                                </p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Client Sharing</strong>
+                                <p>Verified candidates are shared with client via BDE. Client reviews candidate
+                                    profiles in <code>/dashboard/client.php</code>, provides feedback
+                                    (shortlist/reject),
+                                    and can request interviews. System creates <code>client_submissions</code> record.
+                                </p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Interview Scheduling</strong>
+                                <p>Interviews are scheduled using <code>/pages/calendar.php</code> and
+                                    <code>/modules/interviews.php</code>. System sends notifications to candidate and
+                                    client. Interview outcomes are updated in candidate pipeline.
+                                </p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Offer Management</strong>
+                                <p>Upon client approval, offer is extended. Candidate accepts/declines via Candidate
+                                    Portal. System updates candidate stage to "Offer Accepted" or "Rejected".</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Joining & Closure</strong>
+                                <p>When candidate joins, stage is updated to "Joined". Job status may change to "closed"
+                                    if all positions filled. System updates all dashboards, generates reports, and logs
+                                    final activity.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Role Workflows -->
+        <div id="roles" class="tab-content">
+            <div class="section">
+                <div class="section-title">
+                    <div class="icon">👥</div> Role-Based Workflows
+                </div>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <h3><span class="icon">🛡️</span> Admin Workflow</h3>
+                        <ul>
+                            <li>Login → <code>/dashboard/admin.php</code></li>
+                            <li>View system-wide KPIs, charts, leaderboard</li>
+                            <li>Manage users: Create, update, activate/deactivate</li>
+                            <li>Configure departments and assign heads</li>
+                            <li>Monitor activity logs and system health</li>
+                            <li>Generate organization-wide reports</li>
+                            <li>View all candidates, jobs, and pipelines</li>
+                            <li>Manage system settings and permissions</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3><span class="icon">🤝</span> BDE Workflow</h3>
+                        <ul>
+                            <li>Login → <code>/dashboard/bde.php</code></li>
+                            <li>View client portfolio and open jobs</li>
+                            <li>Add/update client companies</li>
+                            <li>Create new job requirements with <strong>Multi-Dept Support</strong></li>
+                            <li>Edit existing jobs and re-sync assignments</li>
+                            <li>Track candidate pipeline for clients</li>
+                            <li>Share shortlisted candidates with clients</li>
+                            <li>Capture and relay client feedback</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3><span class="icon">🏢</span> Department Head Workflow</h3>
+                        <ul>
+                            <li>Login → <code>/dashboard/department.php</code></li>
+                            <li>View department-specific KPIs</li>
+                            <li>Review jobs assigned to department</li>
+                            <li>Assign jobs to Team Leads</li>
+                            <li>Monitor Team Lead performance</li>
+                            <li>View department candidate pool</li>
+                            <li>Ensure SLA compliance</li>
+                            <li>Coordinate with other departments</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3><span class="icon">👔</span> Team Lead Workflow</h3>
+                        <ul>
+                            <li>Login → <code>/dashboard/teamlead.php</code></li>
+                            <li>View assigned jobs and team</li>
+                            <li>Assign jobs to Recruiters</li>
+                            <li>Monitor recruiter Kanban boards</li>
+                            <li>Review candidate submissions</li>
+                            <li>Provide feedback to recruiters</li>
+                            <li>Escalate profiles to Senior TL</li>
+                            <li>Track team performance metrics</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3><span class="icon">⭐</span> Senior TL Workflow</h3>
+                        <ul>
+                            <li>Login → <code>/dashboard/seniortl.php</code></li>
+                            <li>View multi-team, regional overview</li>
+                            <li>Access Verification Queue</li>
+                            <li>Review candidate quality & fit</li>
+                            <li>Validate compensation alignment</li>
+                            <li>Approve/reject before client sharing</li>
+                            <li>Coordinate cross-department efforts</li>
+                            <li>Monitor quality metrics</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3><span class="icon">🔍</span> Recruiter Workflow</h3>
+                        <ul>
+                            <li>Login → <code>/dashboard/recruiter.php</code></li>
+                            <li>View personal Kanban board</li>
+                            <li>See assigned jobs</li>
+                            <li>Source candidates from channels</li>
+                            <li>Add candidates with full profiles</li>
+                            <li>Move candidates through stages</li>
+                            <li>Schedule interviews</li>
+                            <li>Update candidate status & notes</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3><span class="icon">🎓</span> Candidate Workflow</h3>
+                        <ul>
+                            <li>Access → <code>/pages/candidate-portal.php</code></li>
+                            <li>Browse available jobs</li>
+                            <li>Apply to positions</li>
+                            <li>Create/update profile</li>
+                            <li>Track application status</li>
+                            <li>View interview schedules</li>
+                            <li>Accept/decline interviews</li>
+                            <li>View offer details</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3><span class="icon">🏦</span> Client Workflow</h3>
+                        <ul>
+                            <li>Login → <code>/dashboard/client.php</code></li>
+                            <li>View open requirements</li>
+                            <li>Post new job requirements</li>
+                            <li>Track recruitment progress</li>
+                            <li>Review shortlisted candidates</li>
+                            <li>Provide candidate feedback</li>
+                            <li>Schedule interviews</li>
+                            <li>Track offers and joining status</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Pipeline Stages -->
+        <div id="pipeline" class="tab-content">
+            <div class="section">
+                <div class="section-title">
+                    <div class="icon">🎯</div> Pipeline Stages & Flow
+                </div>
+
+                <div class="flow-diagram">
+                    <div class="pipeline-container">
+                        <div class="pipeline-stage">
+                            <div class="pipeline-stage-header" style="background: #64748b;">Resume Screening</div>
+                            <div class="pipeline-stage-content">
+                                Initial candidate profile review. Recruiter screens resume for basic qualifications.
+                            </div>
+                        </div>
+                        <div class="pipeline-stage">
+                            <div class="pipeline-stage-header" style="background: #3b82f6;">Phone Screening</div>
+                            <div class="pipeline-stage-content">
+                                Brief phone interview to assess communication and basic fit.
+                            </div>
+                        </div>
+                        <div class="pipeline-stage">
+                            <div class="pipeline-stage-header" style="background: #8b5cf6;">HR Interview</div>
+                            <div class="pipeline-stage-content">
+                                HR round to evaluate cultural fit, motivation, and soft skills.
+                            </div>
+                        </div>
+                        <div class="pipeline-stage">
+                            <div class="pipeline-stage-header" style="background: #f59e0b;">Technical Round</div>
+                            <div class="pipeline-stage-content">
+                                Technical assessment to validate skills and domain knowledge.
+                            </div>
+                        </div>
+                        <div class="pipeline-stage">
+                            <div class="pipeline-stage-header" style="background: #f97316;">Final Interview</div>
+                            <div class="pipeline-stage-content">
+                                Final round with senior management or client for decision.
+                            </div>
+                        </div>
+                        <div class="pipeline-stage">
+                            <div class="pipeline-stage-header" style="background: #10b981;">Offer Extended</div>
+                            <div class="pipeline-stage-content">
+                                Offer letter prepared and shared with candidate for review.
+                            </div>
+                        </div>
+                        <div class="pipeline-stage">
+                            <div class="pipeline-stage-header" style="background: #059669;">Offer Accepted</div>
+                            <div class="pipeline-stage-content">
+                                Candidate accepts offer. Onboarding process initiated.
+                            </div>
+                        </div>
+                        <div class="pipeline-stage">
+                            <div class="pipeline-stage-header" style="background: #065f46;">Joined</div>
+                            <div class="pipeline-stage-content">
+                                Candidate joins organization. Job may close if positions filled.
+                            </div>
+                        </div>
+                        <div class="pipeline-stage">
+                            <div class="pipeline-stage-header" style="background: #ef4444;">Rejected</div>
+                            <div class="pipeline-stage-content">
+                                Candidate rejected at any stage. Reason logged in system.
+                            </div>
+                        </div>
+                        <div class="pipeline-stage">
+                            <div class="pipeline-stage-header" style="background: #dc2626;">Not Interested</div>
+                            <div class="pipeline-stage-content">
+                                Candidate declines or withdraws from process.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📊 Stage Movement Rules</h3>
+                    <ul class="process-steps">
+                        <li>
+                            <div>
+                                <strong>Forward Movement</strong>
+                                <p>Candidates can move forward through stages sequentially. Recruiter updates stage via
+                                    <code>/modules/pipeline.php</code> with action <code>update_stage</code>. System
+                                    validates permissions and logs activity.
+                                </p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Stage Updates</strong>
+                                <p>Each stage update can include: interview date, comments, status
+                                    (pending/scheduled/completed),
+                                    and attachments. System sends notifications to relevant stakeholders.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Final Stages</strong>
+                                <p>Stages marked as "final" (Joined, Rejected, Not Interested) update candidate
+                                    <code>overall_status</code>. System prevents further stage changes after final
+                                    status.
+                                </p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Role Permissions</strong>
+                                <p>Recruiters can move their assigned candidates. Team Leads can move team candidates.
+                                    Senior TL can move verified candidates. Admin can move any candidate.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Features & Functions -->
+        <div id="features" class="tab-content">
+            <div class="section">
+                <div class="section-title">
+                    <div class="icon">✨</div> Features & Functionalities
+                </div>
+
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">📊</div>
+                        <div class="feature-content">
+                            <h4>Role-Based Dashboards</h4>
+                            <p>Each role sees tailored KPIs, charts, and metrics relevant to their scope and
+                                permissions.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🎯</div>
+                        <div class="feature-content">
+                            <h4>Kanban Pipeline</h4>
+                            <p>Visual drag-and-drop Kanban board showing candidates across pipeline stages with
+                                role-based filtering.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">👤</div>
+                        <div class="feature-content">
+                            <h4>Candidate Profiles</h4>
+                            <p>Comprehensive profiles with skills, experience, CTC, resume, interview history, and
+                                timeline.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🔔</div>
+                        <div class="feature-content">
+                            <h4>Real-time Notifications</h4>
+                            <p>Auto-triggered notifications for stage changes, job assignments, new posts, and
+                                feedback.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📅</div>
+                        <div class="feature-content">
+                            <h4>Interview Calendar</h4>
+                            <p>FullCalendar integration for scheduling, viewing, and managing interviews across the
+                                team.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📈</div>
+                        <div class="feature-content">
+                            <h4>Analytics & Reports</h4>
+                            <p>Funnel charts, monthly trends, source breakdown, client performance, and recruiter
+                                leaderboard.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-content">
+                            <h4>AJAX Operations</h4>
+                            <p>All create/update operations via AJAX modals without page reloads using Fetch API and
+                                JSON responses.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🔍</div>
+                        <div class="feature-content">
+                            <h4>Search & Filters</h4>
+                            <p>Multi-filter bars on list pages: search by name, filter by status, priority, stage, job,
+                                and date range.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🔐</div>
+                        <div class="feature-content">
+                            <h4>Security & Access</h4>
+                            <p>Password hashing (bcrypt), PDO prepared statements, input sanitization, and role guards
+                                on every page.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📝</div>
+                        <div class="feature-content">
+                            <h4>Activity Logging</h4>
+                            <p>Complete audit trail of all key actions with user, timestamp, IP address, and action
+                                details.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📄</div>
+                        <div class="feature-content">
+                            <h4>Document Management</h4>
+                            <p>Upload and manage candidate resumes, offer letters, and other documents with organized
+                                file structure.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">✅</div>
+                        <div class="feature-content">
+                            <h4>Quality Verification</h4>
+                            <p>Senior TL verification queue ensures only quality candidates reach client review stage.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">💬</div>
+                        <div class="feature-content">
+                            <h4>Client Feedback</h4>
+                            <p>Structured feedback system for clients to review, shortlist, or reject candidates with
+                                comments.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📊</div>
+                        <div class="feature-content">
+                            <h4>Performance Metrics</h4>
+                            <p>Track recruiter performance, time-to-fill, source effectiveness, and conversion rates.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🔄</div>
+                        <div class="feature-content">
+                            <h4>Workflow Automation</h4>
+                            <p>Automatic notifications, status updates, and dashboard refreshes based on system events.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🌐</div>
+                        <div class="feature-content">
+                            <h4>Multi-department Assignment</h4>
+                            <p>Assign jobs to multiple departments at once using searchable Select2 dropdowns with
+                                checkbox visuals for superior UX.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: System Flow -->
+        <div id="system" class="tab-content">
+            <div class="section">
+                <div class="section-title">
+                    <div class="icon">⚙️</div> System Architecture & Data Flow
+                </div>
+
+                <div class="flow-diagram">
+                    <div class="flow-container">
+                        <div class="flow-step role-system">
+                            <div class="flow-step-icon">🔐</div>
+                            <div class="flow-step-title">Authentication</div>
+                            <div class="flow-step-desc">Login via <code>login.php</code>, session management, role-based
+                                redirect</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step role-system">
+                            <div class="flow-step-icon">📊</div>
+                            <div class="flow-step-title">Dashboard</div>
+                            <div class="flow-step-desc">Role-specific dashboard loads with KPIs and data</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step role-system">
+                            <div class="flow-step-icon">⚡</div>
+                            <div class="flow-step-title">AJAX Module</div>
+                            <div class="flow-step-desc">User action triggers <code>/modules/*.php</code> endpoint</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step role-system">
+                            <div class="flow-step-icon">🗄️</div>
+                            <div class="flow-step-title">Database</div>
+                            <div class="flow-step-desc">PDO prepared statements update MySQL tables</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step role-system">
+                            <div class="flow-step-icon">🔔</div>
+                            <div class="flow-step-title">Notifications</div>
+                            <div class="flow-step-desc">System creates notifications for relevant users</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step role-system">
+                            <div class="flow-step-icon">📝</div>
+                            <div class="flow-step-title">Activity Log</div>
+                            <div class="flow-step-desc">Action logged in <code>activity_log</code> table</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step role-system">
+                            <div class="flow-step-icon">✅</div>
+                            <div class="flow-step-title">Response</div>
+                            <div class="flow-step-desc">JSON response sent, UI updates via JavaScript</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🔄 Complete System Flow Example: Adding a Candidate</h3>
+                    <ol class="process-steps">
+                        <li>
+                            <div>
+                                <strong>User Action</strong>
+                                <p>Recruiter clicks "Add Candidate" button in <code>/pages/candidates.php</code>. Modal
+                                    opens with form fields.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Form Submission</strong>
+                                <p>Recruiter fills form (name, email, skills, experience, CTC, resume) and submits.
+                                    JavaScript captures form data.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>AJAX Request</strong>
+                                <p>JavaScript sends POST request to <code>/modules/candidates.php</code> with action
+                                    <code>create</code> and form data.
+                                </p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Server Processing</strong>
+                                <p>PHP validates input, checks permissions, sanitizes data, uploads resume file to
+                                    <code>/assets/uploads/candidates/</code>.
+                                </p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Database Insert</strong>
+                                <p>PDO prepared statement inserts candidate record into <code>candidates</code> table
+                                    with recruiter_id, job_id, and stage_id.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Pipeline Entry</strong>
+                                <p>System creates initial pipeline record in <code>candidate_pipeline</code> with stage
+                                    "Resume Screening" and timestamp.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Notification Creation</strong>
+                                <p>System creates notifications for Team Lead and Department Head about new candidate
+                                    addition.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Activity Logging</strong>
+                                <p>Action logged in <code>activity_log</code> with user_id, action type, candidate_id,
+                                    IP address, and timestamp.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>JSON Response</strong>
+                                <p>Server returns
+                                    <code>{"success": true, "message": "Candidate added successfully"}</code>
+                                    to client.
+                                </p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>UI Update</strong>
+                                <p>JavaScript receives response, shows success toast, closes modal, refreshes candidate
+                                    list, and updates Kanban board.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="card">
+                    <h3>📡 AJAX Module Endpoints</h3>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-icon">👤</div>
+                            <div class="feature-content">
+                                <h4>/modules/candidates.php</h4>
+                                <p>Actions: <code>create</code>, <code>reactivate</code>, <code>bulk_reactivate</code> -
+                                    Add, reactivate candidates</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🏢</div>
+                            <div class="feature-content">
+                                <h4>/modules/clients.php</h4>
+                                <p>Actions: <code>create</code>, <code>update</code> - Manage client companies</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">💼</div>
+                            <div class="feature-content">
+                                <h4>/modules/jobs.php</h4>
+                                <p>Actions: <code>create</code>, <code>update</code>, <code>share</code> - Manage jobs,
+                                    multi-dept assignments, and editing
+                                </p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🔄</div>
+                            <div class="feature-content">
+                                <h4>/modules/pipeline.php</h4>
+                                <p>Actions: <code>update_stage</code> - Move candidates through pipeline stages</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">👥</div>
+                            <div class="feature-content">
+                                <h4>/modules/users.php</h4>
+                                <p>Actions: <code>create</code>, <code>update</code>, <code>toggle</code> - User
+                                    management</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🏛️</div>
+                            <div class="feature-content">
+                                <h4>/modules/departments.php</h4>
+                                <p>Actions: <code>create</code>, <code>update</code> - Department configuration</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🔔</div>
+                            <div class="feature-content">
+                                <h4>/modules/notifications.php</h4>
+                                <p>Actions: <code>mark_read</code>, <code>mark_all</code>, <code>count</code>,
+                                    <code>list</code> - Notification management
+                                </p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📅</div>
+                            <div class="feature-content">
+                                <h4>/modules/interviews.php</h4>
+                                <p>Actions: <code>create</code>, <code>update</code>, <code>delete</code> - Interview
+                                    scheduling</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🚫 Managing Rejected Candidates</h3>
+                    <div class="alert alert-info">
+                        <span>ℹ️</span>
+                        <span><strong>Problem:</strong> When 500 candidates are interviewed and 200 are selected, how do
+                            you effectively manage the remaining 300 rejected candidates?</span>
+                    </div>
+                    <ol class="process-steps">
+                        <li>
+                            <div>
+                                <strong>Rejected Candidates Management Page</strong>
+                                <p>Access <code>/pages/rejected-candidates.php</code> to view all rejected candidates
+                                    with comprehensive filtering, search, and statistics. The page shows rejection
+                                    reasons, dates, and who rejected them.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Rejection Tracking</strong>
+                                <p>When candidates are moved to "Rejected" or "Not Interested" stages, the system
+                                    automatically:
+                                <ul style="margin-top: 8px; padding-left: 20px;">
+                                    <li>Sets <code>overall_status = 'rejected'</code></li>
+                                    <li>Logs rejection reason in <code>candidate_pipeline</code> table with comment</li>
+                                    <li>Records who rejected and when</li>
+                                    <li>Maintains complete pipeline history</li>
+                                </ul>
+                                </p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Search & Filter Capabilities</strong>
+                                <p>Filter rejected candidates by:
+                                <ul style="margin-top: 8px; padding-left: 20px;">
+                                    <li>Job position</li>
+                                    <li>Rejection stage (Rejected/Not Interested)</li>
+                                    <li>Date range (when rejected)</li>
+                                    <li>Search by name, email, phone, or skills</li>
+                                </ul>
+                                </p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Reactivation Feature</strong>
+                                <p>Reactivate rejected candidates for new job opportunities:
+                                <ul style="margin-top: 8px; padding-left: 20px;">
+                                    <li>Single reactivation: Select candidate → Choose new job → Reactivate</li>
+                                    <li>Bulk reactivation: Select multiple candidates → Reactivate for same job</li>
+                                    <li>System automatically moves candidate to "Resume Screening" stage</li>
+                                    <li>Updates status from "rejected" to "active"</li>
+                                    <li>Logs reactivation in pipeline history</li>
+                                </ul>
+                                </p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Statistics & Analytics</strong>
+                                <p>The rejected candidates page provides:
+                                <ul style="margin-top: 8px; padding-left: 20px;">
+                                    <li>Total rejected candidates count</li>
+                                    <li>Rejected this month</li>
+                                    <li>Rejected in last 30 days</li>
+                                    <li>Number of candidates eligible for reactivation (for open jobs)</li>
+                                </ul>
+                                </p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Talent Pool Management</strong>
+                                <p>Rejected candidates become part of your talent pool:
+                                <ul style="margin-top: 8px; padding-left: 20px;">
+                                    <li>All candidate data (skills, experience, resume) is preserved</li>
+                                    <li>Easy to search and find suitable candidates for new positions</li>
+                                    <li>Reactivation maintains full history and context</li>
+                                    <li>Export functionality for external analysis</li>
+                                </ul>
+                                </p>
+                            </div>
+                        </li>
+                    </ol>
+                    <div class="alert alert-success" style="margin-top: 20px;">
+                        <span>✅</span>
+                        <span><strong>Solution Benefits:</strong> Effectively track, search, and reactivate rejected
+                            candidates. Transform your rejected candidate pool into a valuable talent database for
+                            future opportunities. No candidate data is lost, and reactivation is seamless with full
+                            history preservation.</span>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 40px;">
+                    <h3>🤝 Secure Cross-Department Collaboration</h3>
+                    <div class="alert alert-info">
+                        <span>ℹ️</span>
+                        <span><strong>Problem:</strong> How can different departments (e.g., Medical and Manufacturing)
+                            collaborate on a single job requirement while maintaining security?</span>
+                    </div>
+                    <ol class="process-steps">
+                        <li>
+                            <div>
+                                <strong>Automatic Collaboration (Multi-select)</strong>
+                                <p>During Job Creation or Editing (<code>/pages/jobs.php</code>), selecting multiple
+                                    departments in the <strong>Select2</strong> field automatically establishes
+                                    collaboration. The primary department is saved in the <code>jobs</code> table, while
+                                    secondary ones are recorded in <code>job_collaborations</code>.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Manual Sharing (Ad-hoc)</strong>
+                                <p>Admins can also use the <strong>Share</strong> button on the Jobs list to add more
+                                    departments after creation. This notifies the target Department Head immediately.
+                                </p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Collaborative Assignment</strong>
+                                <p>Any Department Head or Team Lead from assigned departments can see the job and assign
+                                    their recruiters, effectively pooling resources cross-departmentally.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>Data Integrity & Security</strong>
+                                <p>The system dynamically calculates visibility using a <code>JOIN</code> on
+                                    collaboration records, ensuring that only authorized department members can access
+                                    candidate data.</p>
+                            </div>
+                        </li>
+                    </ol>
+                    <div class="alert alert-success" style="margin-top: 20px;">
+                        <span>✅</span>
+                        <span><strong>Collaboration Benefits:</strong> Break silos between departments, leverage broader
+                            recruiter networks, and fulfill niche requirements faster through secure, documented
+                            collaboration.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <strong>ATS Pro</strong> &nbsp;·&nbsp; Complete Workflow Documentation &nbsp;·&nbsp; 2026 &nbsp;·&nbsp; <a
+            href="documentation.html">View Full Documentation</a>
+    </footer>
+
+    <script>
+        function showTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Remove active class from all nav tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab content
+            document.getElementById(tabId).classList.add('active');
+
+            // Add active class to clicked nav tab
+            event.target.classList.add('active');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+
+</html>

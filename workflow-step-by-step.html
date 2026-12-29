@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Workflow Guide - Step by Step</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .nav {
+            background: #f8f9fa;
+            padding: 20px 40px;
+            border-bottom: 2px solid #e9ecef;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .nav-btn:hover, .nav-btn.active {
+            background: #667eea;
+            color: white;
+        }
+        .content {
+            padding: 40px;
+        }
+        .step-section {
+            display: none;
+        }
+        .step-section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .step-card {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        .step-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.2em;
+        }
+        .step-title {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .step-content {
+            margin-left: 55px;
+        }
+        .info-box {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            border: 1px solid #dee2e6;
+        }
+        .info-box strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin: 5px;
+        }
+        .badge-success { background: #d1fae5; color: #065f46; }
+        .badge-warning { background: #fef3c7; color: #92400e; }
+        .badge-info { background: #dbeafe; color: #1e40af; }
+        .badge-danger { background: #fee2e2; color: #991b1b; }
+        .flow-diagram {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 2px solid #e9ecef;
+        }
+        .flow-step {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+            position: relative;
+        }
+        .flow-step::before {
+            content: '↓';
+            position: absolute;
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        .flow-step:first-child::before {
+            display: none;
+        }
+        .role-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #667eea;
+            color: white;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+        .url-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .url-link:hover {
+            text-decoration: underline;
+        }
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+        .checklist li {
+            padding: 8px 0 8px 30px;
+            position: relative;
+        }
+        .checklist li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .warning-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+        .success-box {
+            background: #d1fae5;
+            border-left: 4px solid #10b981;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="bi bi-diagram-3"></i> Complete Workflow Guide</h1>
+            <p>Step-by-Step Process: From Requirement to Assignment</p>
+        </div>
+        
+        <div class="nav">
+            <button class="nav-btn active" onclick="showSection('step1')">Step 1: Client Requirement</button>
+            <button class="nav-btn" onclick="showSection('step2')">Step 2: BDE Job Creation</button>
+            <button class="nav-btn" onclick="showSection('step3')">Step 3: Department Assignment</button>
+            <button class="nav-btn" onclick="showSection('step4')">Step 4: Team Assignment</button>
+            <button class="nav-btn" onclick="showSection('step5')">Step 5: Complete Flow</button>
+        </div>
+
+        <div class="content">
+            <!-- Step 1: Client Requirement -->
+            <div id="step1" class="step-section active">
+                <div class="step-card">
+                    <div class="step-title">
+                        <span class="step-number">1</span>
+                        Client Posts Requirement
+                    </div>
+                    <div class="step-content">
+                        <div class="info-box">
+                            <strong><i class="bi bi-person-circle"></i> Role:</strong>
+                            <span class="role-badge">CLIENT</span>
+                        </div>
+                        
+                        <h3>Step 1.1: Access Client Dashboard</h3>
+                        <div class="code-block">
+URL: <a href="http://localhost:8080/ats/dashboard/client.php" class="url-link" target="_blank">/dashboard/client.php</a>
+                        </div>
+
+                        <h3>Step 1.2: Click "Post New Requirement"</h3>
+                        <div class="info-box">
+                            <strong>Form Fields:</strong>
+                            <ul class="checklist">
+                                <li>Position Name / Role * (Required)</li>
+                                <li>Target Department * (Required)</li>
+                                <li>Budget / Salary Range (Optional)</li>
+                                <li>Hiring Urgency (Standard/High/Urgent)</li>
+                                <li>Additional Brief / Requirements (Optional)</li>
+                            </ul>
+                        </div>
+
+                        <h3>Step 1.3: Submit Requirement</h3>
+                        <div class="success-box">
+                            <strong><i class="bi bi-check-circle"></i> What Happens:</strong>
+                            <ul class="checklist">
+                                <li>Requirement saved with <code>is_requirement = 1</code></li>
+                                <li>Status set to <span class="badge badge-warning">'requirement'</span></li>
+                                <li><strong>NO job is created automatically</strong></li>
+                                <li>BDE receives notification</li>
+                                <li>Requirement appears in BDE's "Client Requirements" page</li>
+                            </ul>
+                        </div>
+
+                        <h3>Step 1.4: View Requirements</h3>
+                        <div class="code-block">
+URL: <a href="http://localhost:8080/ats/pages/client-requirements.php" class="url-link" target="_blank">/pages/client-requirements.php</a>
+                        </div>
+                        <div class="info-box">
+                            <strong>Status Display:</strong>
+                            <span class="badge badge-warning">REQUIREMENT</span> - Unconverted requirement
+                            <span class="badge badge-success">CONVERTED</span> - Already converted to job
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: BDE Job Creation -->
+            <div id="step2" class="step-section">
+                <div class="step-card">
+                    <div class="step-title">
+                        <span class="step-number">2</span>
+                        BDE Converts Requirement to Job
+                    </div>
+                    <div class="step-content">
+                        <div class="info-box">
+                            <strong><i class="bi bi-person-circle"></i> Role:</strong>
+                            <span class="role-badge">BDE</span>
+                        </div>
+
+                        <h3>Step 2.1: View Client Requirements</h3>
+                        <div class="code-block">
+URL: <a href="http://localhost:8080/ats/pages/client-requirements.php" class="url-link" target="_blank">/pages/client-requirements.php</a>
+                        </div>
+                        <div class="info-box">
+                            <strong>What BDE Sees:</strong>
+                            <ul class="checklist">
+                                <li>All requirements from assigned clients</li>
+                                <li>Requirements with <span class="badge badge-warning">REQUIREMENT</span> status</li>
+                                <li>Convert button (briefcase icon) for each requirement</li>
+                            </ul>
+                        </div>
+
+                        <h3>Step 2.2: Click "Convert Requirement to Job"</h3>
+                        <div class="info-box">
+                            <strong>Modal Opens with Pre-filled Data:</strong>
+                            <ul class="checklist">
+                                <li>Job Role (from requirement)</li>
+                                <li>Client (pre-selected)</li>
+                                <li>Department (pre-selected)</li>
+                                <li>Description (from requirement)</li>
+                                <li>Requirements (from requirement)</li>
+                            </ul>
+                        </div>
+
+                        <h3>Step 2.3: Fill Job Details</h3>
+                        <div class="info-box">
+                            <strong>Required Fields:</strong>
+                            <ul class="checklist">
+                                <li>Job Role / Designation *</li>
+                                <li>Client *</li>
+                                <li>Managing Departments * (Multi-select)</li>
+                                <li>Openings (Number of positions)</li>
+                                <li>Priority (Low/Medium/High/Urgent)</li>
+                            </ul>
+                            <strong>Optional Fields:</strong>
+                            <ul class="checklist">
+                                <li>Location</li>
+                                <li>Job Type (Full Time/Part Time/Contract/Internship)</li>
+                                <li>Min/Max Experience</li>
+                                <li>Salary Min/Max</li>
+                                <li>Deadline</li>
+                                <li>Job Description</li>
+                                <li>Required Skills</li>
+                            </ul>
+                            <strong>Checkboxes:</strong>
+                            <ul class="checklist">
+                                <li>☐ Define & Finalize JD</li>
+                                <li>☐ Initiate Workflow</li>
+                            </ul>
+                        </div>
+
+                        <h3>Step 2.4: Submit Job Creation</h3>
+                        <div class="success-box">
+                            <strong><i class="bi bi-check-circle"></i> System Actions:</strong>
+                            <ul class="checklist">
+                                <li>New job created with <code>is_requirement = 0</code></li>
+                                <li>Job status set to <span class="badge badge-success">'open'</span></li>
+                                <li>Original requirement marked as converted</li>
+                                <li>Requirement status changed to <span class="badge badge-success">'closed'</span></li>
+                                <li>Requirement shows <span class="badge badge-success">CONVERTED</span> badge</li>
+                                <li><strong>Cannot convert same requirement again</strong></li>
+                            </ul>
+                        </div>
+
+                        <h3>Step 2.5: Notifications Sent</h3>
+                        <div class="info-box">
+                            <strong>Who Receives Notifications:</strong>
+                            <ul class="checklist">
+                                <li>✅ Primary Department Head</li>
+                                <li>✅ <strong>ALL Team Leads</strong> in primary department</li>
+                                <li>✅ Collaborating Department Heads (if multiple departments)</li>
+                                <li>✅ <strong>ALL Team Leads</strong> in collaborating departments</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Department Assignment -->
+            <div id="step3" class="step-section">
+                <div class="step-card">
+                    <div class="step-title">
+                        <span class="step-number">3</span>
+                        Job Appears in System
+                    </div>
+                    <div class="step-content">
+                        <h3>Step 3.1: Job Visibility</h3>
+                        <div class="code-block">
+URL: <a href="http://localhost:8080/ats/pages/jobs.php" class="url-link" target="_blank">/pages/jobs.php</a>
+                        </div>
+                        <div class="info-box">
+                            <strong>Who Can See the Job:</strong>
+                            <ul class="checklist">
+                                <li><span class="role-badge">Admin</span> - All jobs</li>
+                                <li><span class="role-badge">BDE</span> - All jobs</li>
+                                <li><span class="role-badge">Department Head</span> - Jobs in their department + shared jobs</li>
+                                <li><span class="role-badge">Senior TL</span> - Jobs in their department + shared jobs</li>
+                                <li><span class="role-badge">Team Lead</span> - Jobs assigned to them + department jobs</li>
+                                <li><span class="role-badge">Recruiter</span> - Jobs assigned to them</li>
+                            </ul>
+                        </div>
+
+                        <h3>Step 3.2: Team Lead Dashboard</h3>
+                        <div class="code-block">
+URL: <a href="http://localhost:8080/ats/dashboard/teamlead.php" class="url-link" target="_blank">/dashboard/teamlead.php</a>
+                        </div>
+                        <div class="info-box">
+                            <strong>Unassigned Requirements Section:</strong>
+                            <ul class="checklist">
+                                <li>Shows jobs in Team Lead's department</li>
+                                <li>Only shows jobs without active assignments</li>
+                                <li>Displays job priority and details</li>
+                            </ul>
+                        </div>
+
+                        <h3>Step 3.3: Notification Received</h3>
+                        <div class="success-box">
+                            <strong>Notification Details:</strong>
+                            <ul class="checklist">
+                                <li>Type: "New Job Requirement Assigned"</li>
+                                <li>Message: "A new job requirement '[Job Title]' has been assigned to your department. Please review and assign recruiters."</li>
+                                <li>Link: Direct link to job details page</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Team Assignment -->
+            <div id="step4" class="step-section">
+                <div class="step-card">
+                    <div class="step-title">
+                        <span class="step-number">4</span>
+                        Assign Team Lead & Recruiter
+                    </div>
+                    <div class="step-content">
+                        <div class="info-box">
+                            <strong><i class="bi bi-person-check"></i> Who Can Assign:</strong>
+                            <ul class="checklist">
+                                <li><span class="role-badge">Admin</span> - All jobs</li>
+                                <li><span class="role-badge">BDE</span> - All jobs</li>
+                                <li><span class="role-badge">Department Head</span> - Their department</li>
+                                <li><span class="role-badge">Senior TL</span> - Their department</li>
+                                <li><span class="role-badge">Team Lead</span> - Their department</li>
+                            </ul>
+                        </div>
+
+                        <h3>Step 4.1: Click "Assign Team" Button</h3>
+                        <div class="info-box">
+                            <strong>Location:</strong> Jobs page → Actions column → <i class="bi bi-person-check"></i> icon
+                        </div>
+
+                        <h3>Step 4.2: Assign Team Modal Opens</h3>
+                        <div class="info-box">
+                            <strong>Modal Shows:</strong>
+                            <ul class="checklist">
+                                <li>Job Title</li>
+                                <li><strong>Existing Assignments Section</strong> (if any):
+                                    <ul>
+                                        <li>Lists current Team Lead → Recruiter pairs</li>
+                                        <li>Shows assignment dates</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Team Lead Dropdown:</strong>
+                                    <ul>
+                                        <li>Only shows Team Leads from job's department(s)</li>
+                                        <li>Filters based on primary + collaborating departments</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Recruiter Dropdown:</strong>
+                                    <ul>
+                                        <li>Only shows Recruiters from job's department(s)</li>
+                                        <li>Filters based on primary + collaborating departments</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="warning-box">
+                            <strong><i class="bi bi-exclamation-triangle"></i> Important:</strong>
+                            <ul class="checklist">
+                                <li>Dropdowns are <strong>automatically filtered</strong> by department</li>
+                                <li>Users from other departments are <strong>hidden</strong></li>
+                                <li>Only users from job's primary + collaborating departments are shown</li>
+                            </ul>
+                        </div>
+
+                        <h3>Step 4.3: Select Team Lead & Recruiter</h3>
+                        <div class="info-box">
+                            <strong>Selection:</strong>
+                            <ul class="checklist">
+                                <li>Select Team Lead from filtered dropdown</li>
+                                <li>Select Recruiter from filtered dropdown</li>
+                                <li>Both fields are required</li>
+                            </ul>
+                        </div>
+
+                        <h3>Step 4.4: Submit Assignment</h3>
+                        <div class="success-box">
+                            <strong><i class="bi bi-check-circle"></i> What Happens:</strong>
+                            <ul class="checklist">
+                                <li>Assignment saved to <code>job_assignments</code> table</li>
+                                <li>Status set to <span class="badge badge-success">'active'</span></li>
+                                <li><strong>Team Lead receives notification:</strong> "You have been assigned as TL for: [Job Title]"</li>
+                                <li><strong>Recruiter receives notification:</strong> "You have been assigned to recruit for: [Job Title]"</li>
+                                <li>Activity logged</li>
+                                <li>Page refreshes to show updated assignment count</li>
+                            </ul>
+                        </div>
+
+                        <div class="warning-box">
+                            <strong><i class="bi bi-exclamation-triangle"></i> Validation:</strong>
+                            <ul class="checklist">
+                                <li>Cannot assign same Team Lead + Recruiter combination twice</li>
+                                <li>Error message: "This assignment already exists"</li>
+                                <li>Check existing assignments shown in modal before adding</li>
+                            </ul>
+                        </div>
+
+                        <h3>Step 4.5: View Assignments</h3>
+                        <div class="info-box">
+                            <strong>Where to See Assignments:</strong>
+                            <ul class="checklist">
+                                <li>In Assign Team Modal - Existing assignments shown at top</li>
+                                <li>On Job Page - Assignment count displayed</li>
+                                <li>In Team Lead Dashboard - Assigned jobs listed</li>
+                                <li>In Recruiter Dashboard - Assigned jobs listed</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 5: Complete Flow -->
+            <div id="step5" class="step-section">
+                <div class="step-card">
+                    <div class="step-title">
+                        <span class="step-number">5</span>
+                        Complete Workflow Diagram
+                    </div>
+                    <div class="step-content">
+                        <div class="flow-diagram">
+                            <div class="flow-step">
+                                <strong><span class="role-badge">CLIENT</span> Posts Requirement</strong><br>
+                                Status: <span class="badge badge-warning">'requirement'</span> | 
+                                is_requirement: <code>1</code>
+                            </div>
+                            
+                            <div class="flow-step">
+                                <strong><span class="role-badge">BDE</span> Reviews Requirements</strong><br>
+                                Views all client requirements in Client Requirements page
+                            </div>
+                            
+                            <div class="flow-step">
+                                <strong><span class="role-badge">BDE</span> Converts to Job</strong><br>
+                                Creates job | Status: <span class="badge badge-success">'open'</span> | 
+                                is_requirement: <code>0</code>
+                            </div>
+                            
+                            <div class="flow-step">
+                                <strong>System Notifications Sent</strong><br>
+                                → Department Head (Primary)<br>
+                                → <strong>ALL Team Leads</strong> (Primary Dept)<br>
+                                → Department Head (Collaborating)<br>
+                                → <strong>ALL Team Leads</strong> (Collaborating Depts)
+                            </div>
+                            
+                            <div class="flow-step">
+                                <strong><span class="role-badge">TEAM LEAD</span> / <span class="role-badge">DEPT HEAD</span> Assigns Team</strong><br>
+                                Selects Team Lead + Recruiter from job's department only
+                            </div>
+                            
+                            <div class="flow-step">
+                                <strong>System Notifications Sent</strong><br>
+                                → Team Lead: "Assigned as TL"<br>
+                                → Recruiter: "Assigned to recruit"
+                            </div>
+                            
+                            <div class="flow-step">
+                                <strong><span class="role-badge">RECRUITER</span> Adds Candidates</strong><br>
+                                Candidates automatically linked to job, recruiter, and team lead
+                            </div>
+                            
+                            <div class="flow-step">
+                                <strong><span class="role-badge">TEAM LEAD</span> Reviews & Forwards</strong><br>
+                                Reviews candidates and forwards to Senior TL
+                            </div>
+                            
+                            <div class="flow-step">
+                                <strong><span class="role-badge">SENIOR TL</span> Finalizes</strong><br>
+                                Finalizes candidates and approves for client submission
+                            </div>
+                            
+                            <div class="flow-step">
+                                <strong><span class="role-badge">BDE</span> Submits to Client</strong><br>
+                                Reviews finalized candidates and submits to client
+                            </div>
+                        </div>
+
+                        <h3>Key Points</h3>
+                        <div class="info-box">
+                            <strong>✅ Requirements vs Jobs:</strong>
+                            <ul class="checklist">
+                                <li><strong>Requirements:</strong> Created by clients, status = 'requirement', cannot be assigned</li>
+                                <li><strong>Jobs:</strong> Created by BDE, status = 'open', can be assigned to teams</li>
+                            </ul>
+                        </div>
+
+                        <div class="info-box">
+                            <strong>✅ Department Filtering:</strong>
+                            <ul class="checklist">
+                                <li>Team Leads and Recruiters shown are <strong>ONLY</strong> from job's department(s)</li>
+                                <li>Users from other departments are <strong>hidden</strong> from dropdowns</li>
+                                <li>Filtering happens automatically based on job's primary + collaborating departments</li>
+                            </ul>
+                        </div>
+
+                        <div class="info-box">
+                            <strong>✅ Assignment Rules:</strong>
+                            <ul class="checklist">
+                                <li>One job can have <strong>multiple</strong> Team Lead + Recruiter assignments</li>
+                                <li>Same Team Lead + Recruiter combination <strong>cannot</strong> be assigned twice</li>
+                                <li>Assignments are department-specific</li>
+                            </ul>
+                        </div>
+
+                        <h3>Quick Reference URLs</h3>
+                        <div class="info-box">
+                            <table style="width:100%; border-collapse: collapse;">
+                                <tr style="border-bottom: 1px solid #dee2e6;">
+                                    <th style="padding:10px; text-align:left;">Page</th>
+                                    <th style="padding:10px; text-align:left;">URL</th>
+                                    <th style="padding:10px; text-align:left;">Role Access</th>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #dee2e6;">
+                                    <td style="padding:10px;">Client Dashboard</td>
+                                    <td style="padding:10px;"><code>/dashboard/client.php</code></td>
+                                    <td style="padding:10px;"><span class="role-badge">Client</span></td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #dee2e6;">
+                                    <td style="padding:10px;">Client Requirements</td>
+                                    <td style="padding:10px;"><code>/pages/client-requirements.php</code></td>
+                                    <td style="padding:10px;"><span class="role-badge">Client</span>, <span class="role-badge">BDE</span>, <span class="role-badge">Admin</span></td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #dee2e6;">
+                                    <td style="padding:10px;">BDE Dashboard</td>
+                                    <td style="padding:10px;"><code>/dashboard/bde.php</code></td>
+                                    <td style="padding:10px;"><span class="role-badge">BDE</span></td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #dee2e6;">
+                                    <td style="padding:10px;">Jobs List</td>
+                                    <td style="padding:10px;"><code>/pages/jobs.php</code></td>
+                                    <td style="padding:10px;">All (filtered by role)</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #dee2e6;">
+                                    <td style="padding:10px;">Team Lead Dashboard</td>
+                                    <td style="padding:10px;"><code>/dashboard/teamlead.php</code></td>
+                                    <td style="padding:10px;"><span class="role-badge">Team Lead</span></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:10px;">Candidates</td>
+                                    <td style="padding:10px;"><code>/pages/candidates.php</code></td>
+                                    <td style="padding:10px;">All (filtered by assignments)</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.step-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
+

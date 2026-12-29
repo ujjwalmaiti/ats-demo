@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATS Pro – Documentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #e0e7ff;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #0ea5e9;
+            --purple: #8b5cf6;
+            --teal: #14b8a6;
+            --dark: #0f172a;
+            --text: #334155;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --bg: #f8fafc;
+            --card: #fff;
+            --radius: 12px;
+            --shadow: 0 4px 20px rgba(0, 0, 0, .08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Layout */
+        .wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: var(--dark);
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 24px 0;
+            z-index: 100
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 4px
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, .1);
+            border-radius: 4px
+        }
+
+        .brand {
+            padding: 0 20px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, .07);
+            margin-bottom: 12px
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #fff
+        }
+
+        .brand-name {
+            font-size: 20px;
+            font-weight: 800;
+            color: #fff
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: rgba(255, 255, 255, .35);
+            font-weight: 500;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+            margin-top: 2px
+        }
+
+        .nav-label {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba(255, 255, 255, .3);
+            padding: 16px 20px 4px
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 16px;
+            margin: 2px 8px;
+            border-radius: 8px;
+            color: rgba(255, 255, 255, .55);
+            font-size: 13.5px;
+            font-weight: 500;
+            transition: .15s
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(79, 70, 229, .3);
+            color: #fff
+        }
+
+        .nav-link .icon {
+            width: 18px;
+            text-align: center;
+            font-size: 13px
+        }
+
+        .main {
+            margin-left: 260px;
+            flex: 1;
+            padding: 48px
+        }
+
+        @media(max-width:768px) {
+            .sidebar {
+                display: none
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 24px
+            }
+        }
+
+        /* Header */
+        .doc-header {
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            color: #fff;
+            border-radius: var(--radius);
+            padding: 48px 40px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .doc-header::before {
+            content: '📋';
+            position: absolute;
+            right: 40px;
+            top: 20px;
+            font-size: 96px;
+            opacity: .12
+        }
+
+        .doc-header h1 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 8px
+        }
+
+        .doc-header p {
+            font-size: 16px;
+            opacity: .85;
+            max-width: 560px
+        }
+
+        .version-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, .2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 14px;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 48px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title .icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            background: var(--primary-light);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: var(--dark);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        /* Credentials table */
+        .cred-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .cred-table th {
+            background: #f1f5f9;
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            color: var(--muted);
+            font-weight: 700;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .cred-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+
+        .cred-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .cred-table tr:hover td {
+            background: #f8fafc;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+
+        .badge-admin {
+            background: #e0e7ff;
+            color: #4338ca
+        }
+
+        .badge-bde {
+            background: #fce7f3;
+            color: #be185d
+        }
+
+        .badge-dept {
+            background: #fef3c7;
+            color: #92400e
+        }
+
+        .badge-tl {
+            background: #d1fae5;
+            color: #065f46
+        }
+
+        .badge-rec {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .badge-stl {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-cand {
+            background: #fce7f3;
+            color: #be185d;
+        }
+
+        .badge-client {
+            background: #ecfeff;
+            color: #0891b2;
+        }
+
+        /* Code */
+        pre {
+            background: var(--dark);
+            color: #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            overflow-x: auto;
+            font-size: 13px;
+            line-height: 1.7;
+            font-family: 'Fira Code', 'Courier New', monospace
+        }
+
+        code {
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            color: var(--primary);
+        }
+
+        /* Alert boxes */
+        .alert {
+            padding: 14px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            margin-bottom: 16px;
+            display: flex;
+            gap: 10px
+        }
+
+        .alert-info {
+            background: #e0f2fe;
+            border-left: 4px solid var(--info);
+            color: #0c4a6e;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            border-left: 4px solid var(--success);
+            color: #064e3b;
+        }
+
+        .alert-warning {
+            background: #fef3c7;
+            border-left: 4px solid var(--warning);
+            color: #78350f;
+        }
+
+        /* Steps */
+        .steps {
+            counter-reset: step;
+            list-style: none
+        }
+
+        .steps li {
+            counter-increment: step;
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+            align-items: flex-start
+        }
+
+        .steps li::before {
+            content: counter(step);
+            min-width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+            flex-shrink: 0
+        }
+
+        .steps li p {
+            padding-top: 5px;
+            font-size: 14px
+        }
+
+        .steps li p strong {
+            display: block;
+            font-size: 15px;
+            margin-bottom: 2px;
+            color: var(--dark)
+        }
+
+        /* Role cards */
+        .role-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            border-top: 4px solid var(--primary);
+        }
+
+        .role-card h4 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .role-card ul {
+            list-style: none;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .role-card ul li {
+            padding: 3px 0;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .role-card ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+
+        /* Feature list */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px
+        }
+
+        .feature-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            display: flex;
+            gap: 14px
+        }
+
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+            background: var(--primary-light)
+        }
+
+        .feature-item h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 4px
+        }
+
+        .feature-item p {
+            font-size: 12.5px;
+            color: var(--muted);
+            line-height: 1.5
+        }
+
+        /* File tree */
+        .file-tree {
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 12.5px;
+            line-height: 2
+        }
+
+        .file-tree .dir {
+            color: var(--warning);
+            font-weight: 600
+        }
+
+        .file-tree .file {
+            color: #94a3b8
+        }
+
+        .file-tree .comment {
+            color: #64748b
+        }
+
+        /* Workflow steps */
+        .workflow-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .step-num {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: var(--muted);
+        }
+
+        .step-content strong {
+            display: block;
+            font-size: 14.5px;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 32px;
+            color: var(--muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+            margin-top: 48px
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrapper">
+        <!-- Sidebar Nav -->
+        <nav class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">
+                    <div class="brand-icon">📋</div>
+                    <div>
+                        <div class="brand-name">ATS Pro</div>
+                        <div class="brand-sub">Documentation</div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-label">Contents</div>
+            <a href="#overview" class="nav-link active"><span class="icon">🏠</span> Overview</a>
+            <a href="#setup" class="nav-link"><span class="icon">⚙️</span> Setup Guide</a>
+            <a href="#credentials" class="nav-link"><span class="icon">🔐</span> Login Credentials</a>
+            <a href="#roles" class="nav-link"><span class="icon">👥</span> User Roles</a>
+            <a href="#features" class="nav-link"><span class="icon">✨</span> Features</a>
+            <a href="#workflow" class="nav-link"><span class="icon">🔄</span> Workflow</a>
+            <a href="#role-workflows" class="nav-link"><span class="icon">📚</span> Role-wise Workflows</a>
+            <a href="#structure" class="nav-link"><span class="icon">📁</span> File Structure</a>
+            <a href="#database" class="nav-link"><span class="icon">🗄️</span> Database Schema</a>
+            <a href="#api" class="nav-link"><span class="icon">⚡</span> AJAX Modules</a>
+            <a href="#tech" class="nav-link"><span class="icon">🛠️</span> Tech Stack</a>
+        </nav>
+
+        <main class="main">
+
+            <!-- Hero Header -->
+            <div class="doc-header" id="overview">
+                <h1>ATS Pro Documentation</h1>
+                <p>A full-featured Applicant Tracking System built with PHP, PDO, MySQL and a modern UI. Manage clients,
+                    jobs, candidates, and recruitment pipelines across a role-based hierarchy.</p>
+                <div class="version-tag">v1.0 &nbsp;·&nbsp; PHP 8+ &nbsp;·&nbsp; MySQL 8+</div>
+            </div>
+
+            <!-- Setup -->
+            <section id="setup">
+                <div class="section-title">
+                    <div class="icon">⚙️</div> Setup Guide
+                </div>
+                <div class="card">
+                    <ol class="steps">
+                        <li>
+                            <p><strong>Prerequisites</strong>Install XAMPP (Apache + MySQL + PHP 8+). Ensure XAMPP is
+                                running with Apache and MySQL services started.</p>
+                        </li>
+                        <li>
+                            <p><strong>Copy Files</strong>Place the <code>ats</code> folder inside
+                                <code>C:\xampp\htdocs\</code> so the path is <code>C:\xampp\htdocs\ats\</code>
+                            </p>
+                        </li>
+                        <li>
+                            <p><strong>Create Database</strong>Open <a href="http://localhost/phpmyadmin"
+                                    target="_blank">phpMyAdmin</a>, create a new database named <code>ats_db</code>,
+                                then import the file <code>demo.sql</code> found in the project root.</p>
+                        </li>
+                        <li>
+                            <p><strong>Configure Database</strong>Open <code>config/database.php</code> and verify these
+                                constants match your setup:</p>
+                            <pre>define('DB_HOST', 'localhost');
+define('DB_NAME', 'ats_db');
+define('DB_USER', 'root');
+define('DB_PASS', '');</pre>
+                        </li>
+                        <li>
+                            <p><strong>Configure Base URL</strong>Open <code>config/config.php</code> and ensure:</p>
+                            <pre>define('BASE_URL', 'http://localhost/ats');</pre>
+                        </li>
+                        <li>
+                            <p><strong>Open the App</strong>Visit <a href="http://localhost/ats/"
+                                    target="_blank">http://localhost/ats/</a> — you'll be redirected to the login page
+                                automatically.</p>
+                        </li>
+                    </ol>
+                    <div class="alert alert-success">
+                        <span>✅</span>
+                        <span>The <code>demo.sql</code> file includes all tables, seed data, sample users, clients,
+                            jobs, candidates, and pipeline history so you can explore immediately.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Credentials -->
+            <section id="credentials">
+                <div class="section-title">
+                    <div class="icon">🔐</div> Login Credentials
+                </div>
+                <div class="alert alert-warning">
+                    <span>⚠️</span>
+                    <span>All demo passwords are set to <strong>password</strong>. Change them in production using the
+                        User Management page.</span>
+                </div>
+                <div class="card">
+                    <table class="cred-table">
+                        <thead>
+                            <tr>
+                                <th>Role</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Password</th>
+                                <th>Dashboard URL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge badge-admin">Admin</span></td>
+                                <td>Admin User</td>
+                                <td><code>admin@ats.com</code></td>
+                                <td><code>password</code></td>
+                                <td><code>/dashboard/admin.php</code></td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-bde">BDE</span></td>
+                                <td>Rahul Sharma</td>
+                                <td><code>bde@ats.com</code></td>
+                                <td><code>password</code></td>
+                                <td><code>/dashboard/bde.php</code></td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-dept">Dept Head</span></td>
+                                <td>Priya Singh</td>
+                                <td><code>dept@ats.com</code></td>
+                                <td><code>password</code></td>
+                                <td><code>/dashboard/department.php</code></td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-tl">Team Lead</span></td>
+                                <td>Amit Patel</td>
+                                <td><code>teamlead@ats.com</code></td>
+                                <td><code>password</code></td>
+                                <td><code>/dashboard/teamlead.php</code></td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-stl">Sr. TL</span></td>
+                                <td>Vikram Mehta</td>
+                                <td><code>seniortl@ats.com</code></td>
+                                <td><code>password</code></td>
+                                <td><code>/dashboard/seniortl.php</code></td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-rec">Recruiter</span></td>
+                                <td>Neha Gupta</td>
+                                <td><code>recruiter@ats.com</code></td>
+                                <td><code>password</code></td>
+                                <td><code>/dashboard/recruiter.php</code></td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-cand">Candidate</span></td>
+                                <td>Candidate User</td>
+                                <td><code>candidate@ats.com</code></td>
+                                <td><code>password</code></td>
+                                <td><code>/pages/candidate-portal.php</code></td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-client">Client</span></td>
+                                <td>Client Admin</td>
+                                <td><code>client@ats.com</code></td>
+                                <td><code>password</code></td>
+                                <td><code>/dashboard/client.php</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Roles -->
+            <section id="roles">
+                <div class="section-title">
+                    <div class="icon">👥</div> User Roles &amp; Permissions
+                </div>
+                <div class="card-grid">
+                    <div class="role-card" style="border-top-color:#4f46e5;">
+                        <h4>🛡️ Admin</h4>
+                        <ul>
+                            <li>Full system access</li>
+                            <li>Manage all users</li>
+                            <li>Manage departments</li>
+                            <li>View all reports</li>
+                            <li>View all candidates &amp; jobs</li>
+                        </ul>
+                    </div>
+                    <div class="role-card" style="border-top-color:#db2777;">
+                        <h4>🤝 BDE</h4>
+                        <ul>
+                            <li>Add &amp; manage clients</li>
+                            <li>Post new jobs</li>
+                            <li>View own client's candidates</li>
+                            <li>Monitor open job pipeline</li>
+                        </ul>
+                    </div>
+                    <div class="role-card" style="border-top-color:#f59e0b;">
+                        <h4>🏢 Department Head</h4>
+                        <ul>
+                            <li>View department's jobs</li>
+                            <li>Assign Team Leads &amp; Recruiters</li>
+                            <li>Monitor team leads</li>
+                            <li>View department candidates</li>
+                        </ul>
+                    </div>
+                    <div class="role-card" style="border-top-color:#10b981;">
+                        <h4>👔 Team Lead</h4>
+                        <ul>
+                            <li>View assigned jobs</li>
+                            <li>Manage their recruiters</li>
+                            <li>Monitor recruiter pipelines</li>
+                            <li>View team's candidates</li>
+                        </ul>
+                    </div>
+                    <div class="role-card" style="border-top-color:#f59e0b;">
+                        <h4>⭐ Senior Team Lead</h4>
+                        <ul>
+                            <li>View regional jobs</li>
+                            <li>Manage multiple Team Leads</li>
+                            <li>Advanced performance metrics</li>
+                            <li>Cross-dept collaboration</li>
+                        </ul>
+                    </div>
+                    <div class="role-card" style="border-top-color:#0ea5e9;">
+                        <h4>🔍 Recruiter</h4>
+                        <ul>
+                            <li>Add candidates to jobs</li>
+                            <li>Move candidates through stages</li>
+                            <li>Schedule interviews</li>
+                            <li>Personal kanban board</li>
+                        </ul>
+                    </div>
+                    <div class="role-card" style="border-top-color:#db2777;">
+                        <h4>🎓 Candidate</h4>
+                        <ul>
+                            <li>View & apply to jobs</li>
+                            <li>Update personal profile</li>
+                            <li>Track application status</li>
+                            <li>Accept/Decline interviews</li>
+                        </ul>
+                    </div>
+                    <div class="role-card" style="border-top-color:#0891b2;">
+                        <h4>🏦 Client</h4>
+                        <ul>
+                            <li>Post job requirements</li>
+                            <li>Track recruitment progress</li>
+                            <li>Review shortlisted candidates</li>
+                            <li>Provide interview feedback</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features -->
+            <section id="features">
+                <div class="section-title">
+                    <div class="icon">✨</div> Features
+                </div>
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">📊</div>
+                        <div>
+                            <h4>Role-Based Dashboards</h4>
+                            <p>Each role sees tailored KPIs, charts, and data relevant only to their scope.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🎯</div>
+                        <div>
+                            <h4>Unified Pipeline</h4>
+                            <p>Organizational Kanban view showing all active candidates across departments with
+                                role-based visibility.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">👤</div>
+                        <div>
+                            <h4>Candidate Profiles</h4>
+                            <p>Full profile with skills, CTC, experience, interview scheduling, and color-coded timeline
+                                history.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🔔</div>
+                        <div>
+                            <h4>Auto Notifications</h4>
+                            <p>Triggered on stage changes, job assignments, and new job posts. Bell icon with unread
+                                badge.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📈</div>
+                        <div>
+                            <h4>Reports &amp; Analytics</h4>
+                            <p>Funnel chart, monthly trend, source breakdown, client performance, and recruiter
+                                leaderboard.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">⚡</div>
+                        <div>
+                            <h4>AJAX Modals</h4>
+                            <p>All create/update operations happen without page reloads via fetch API + JSON responses.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🔍</div>
+                        <div>
+                            <h4>Search &amp; Filters</h4>
+                            <p>Multi-filter bars on every list page: search by name, filter by status, priority, stage,
+                                and job.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🔐</div>
+                        <div>
+                            <h4>Security</h4>
+                            <p>Password hashing (bcrypt), PDO prepared statements, input sanitization, and role guards
+                                on every page.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📝</div>
+                        <div>
+                            <h4>Activity Log</h4>
+                            <p>All key actions (candidate added, stage moved, job posted) are logged with user,
+                                timestamp, and IP.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🤝</div>
+                        <div>
+                            <h4>Multi-Dept Collaboration</h4>
+                            <p>Assign jobs to multiple departments at once using searchable Select2 dropdowns, breaking
+                                silos and expanding talent reach.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Workflow -->
+            <section id="workflow">
+                <div class="section-title">
+                    <div class="icon">🔄</div> Recruitment Workflow
+                </div>
+                <div class="card">
+                    <div class="workflow-steps">
+                        <div class="step-item">
+                            <div class="step-num">1</div>
+                            <div class="step-content">
+                                <strong>Requirement Sharing:</strong> Client shares hiring requirements via Client
+                                Portal.
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-num">2</div>
+                            <div class="step-content">
+                                <strong>Job Creation:</strong> BDE team creates and validates job positions in ATS.
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-num">3</div>
+                            <div class="step-content">
+                                <strong>Multi-Dept Assignment:</strong> Jobs can be assigned to multiple departments
+                                simultaneously using searchable <strong>Select2</strong> dropdowns.
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-num">4</div>
+                            <div class="step-content">
+                                <strong>Secure Collaboration:</strong> ATS allows cross-department job sharing while
+                                maintaining strict role-based access control.
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-num">5</div>
+                            <div class="step-content">
+                                <strong>TL Assignment:</strong> Team Leads receive requirements and assign to
+                                recruiters.
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-num">6</div>
+                            <div class="step-content">
+                                <strong>Sourcing:</strong> Recruiters source, screen, and update candidate profiles.
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-num">7</div>
+                            <div class="step-content">
+                                <strong>TL Review:</strong> Team Leads review recruiter submissions and consolidate
+                                data.
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-num">8</div>
+                            <div class="step-content">
+                                <strong>Senior TL Verification:</strong> Senior TL finalizes candidate verification for
+                                quality.
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-num">9</div>
+                            <div class="step-content">
+                                <strong>Client Sharing:</strong> Verified candidates are shared with clients for
+                                feedback.
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-num">10</div>
+                            <div class="step-content">
+                                <strong>Dashboard Updates:</strong> ATS automatically updates real-time metrics for all
+                                stakeholders.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Pipeline Stages</h3>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                        <?php $stages=[['Resume Screening','#64748b'],['Phone Screening','#3b82f6'],['HR Interview','#8b5cf6'],['Technical Round','#f59e0b'],['Final Interview','#f97316'],['Offer Extended','#10b981'],['Offer Accepted','#059669'],['Joined','#065f46'],['Rejected','#ef4444'],['Not Interested','#dc2626']]; ?>
+                        <?php foreach($stages as [$name,$color]): ?>
+                        <span
+                            style="background:<?=$color?>;color:#fff;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;">
+                            <?=$name?>
+                        </span>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Role-wise Workflows -->
+            <section id="role-workflows">
+                <div class="section-title">
+                    <div class="icon">📚</div> Role-wise Workflows
+                </div>
+                <div class="card-grid">
+                    <div class="role-card" style="border-top-color:#4f46e5;">
+                        <h4>🛡️ Admin – System Configuration & Governance</h4>
+                        <ul>
+                            <li>Login via <code>login.php</code> and land on <code>/dashboard/admin.php</code>.</li>
+                            <li>Review global KPIs, charts, and activity from the Admin Dashboard.</li>
+                            <li>Manage users and roles from <code>/pages/users.php</code> (create, update,
+                                activate/deactivate).</li>
+                            <li>Configure departments and heads in <code>/pages/departments.php</code>.</li>
+                            <li>Monitor organization-wide performance and funnels through
+                                <code>/pages/reports.php</code>.
+                            </li>
+                            <li>Review audit history via activity log and notifications to ensure compliance.</li>
+                        </ul>
+                    </div>
+
+                    <div class="role-card" style="border-top-color:#db2777;">
+                        <h4>🤝 BDE – Client &amp; Requirement Lifecycle</h4>
+                        <ul>
+                            <li>Login and access <code>/dashboard/bde.php</code> to see own client portfolio and open
+                                jobs.</li>
+                            <li>Add or update client companies in <code>/pages/clients.php</code> (synced with
+                                <code>/modules/clients.php</code>).
+                            </li>
+                            <li>Create and <strong>edit</strong> job requirements in <code>/pages/jobs.php</code>
+                                (handled by
+                                <code>/modules/jobs.php</code>).
+                            </li>
+                            <li>Use <strong>Select2 Multi-select</strong> to assign jobs to one or more technical
+                                departments.</li>
+                            <li>Track pipeline progress of candidates for their clients via dashboards and candidate/job
+                                views.</li>
+                            <li>Share shortlisted candidates with clients and capture feedback (visible to internal
+                                teams).</li>
+                        </ul>
+                    </div>
+
+                    <div class="role-card" style="border-top-color:#f59e0b;">
+                        <h4>🏢 Department Head – Department Operations</h4>
+                        <ul>
+                            <li>Login and access <code>/dashboard/department.php</code> to see department-specific KPIs.
+                            </li>
+                            <li>View jobs assigned to the department and validate requirements.</li>
+                            <li><strong>Collaborate with other Depts</strong> by securely sharing job requirements.</li>
+                            <li>Assign jobs to appropriate Team Leads and Recruiters using department job views.</li>
+                            <li>Monitor each Team Lead's performance and candidate pipelines at a department level.</li>
+                            <li>Review department candidate pool and ensure SLAs with clients are being met.</li>
+                        </ul>
+                    </div>
+
+                    <div class="role-card" style="border-top-color:#10b981;">
+                        <h4>👔 Team Lead – Team &amp; Job Execution</h4>
+                        <ul>
+                            <li>Login and access <code>/dashboard/teamlead.php</code> to view assigned jobs and team.
+                            </li>
+                            <li>Manage recruitment for <strong>collaborated jobs</strong> from other departments.</li>
+                            <li>Break down job requirements and assign them to Recruiters (using job and user views).
+                            </li>
+                            <li>Monitor each Recruiter's Kanban and candidate pipeline for assigned jobs.</li>
+                            <li>Review candidate submissions from Recruiters and provide feedback or corrections.</li>
+                            <li>Escalate strong profiles to Senior TL / Department Head or share with clients as per
+                                process.</li>
+                        </ul>
+                    </div>
+
+                    <div class="role-card" style="border-top-color:#f59e0b;">
+                        <h4>⭐ Senior Team Lead – Quality Gate &amp; Cross-team Oversight</h4>
+                        <ul>
+                            <li>Login and use <code>/dashboard/seniortl.php</code> for a multi-team, regional view.</li>
+                            <li>Review Verification Queue of candidates coming from multiple Team Leads.</li>
+                            <li>Validate candidate quality, compensation fit, and cultural match before client
+                                submission.</li>
+                            <li>Coordinate across departments/teams for high-priority or niche requirements.</li>
+                            <li>Approve or reject candidates, pushing only verified profiles towards Client sharing
+                                stages.</li>
+                        </ul>
+                    </div>
+
+                    <div class="role-card" style="border-top-color:#0ea5e9;">
+                        <h4>🔍 Recruiter – Candidate Sourcing &amp; Pipeline Movement</h4>
+                        <ul>
+                            <li>Login and open <code>/dashboard/recruiter.php</code> to see personal Kanban and active
+                                jobs.</li>
+                            <li>Source candidates from various channels and add them via
+                                <code>/pages/candidates.php</code> (AJAX with <code>/modules/candidates.php</code>).
+                            </li>
+                            <li>Attach candidates to open jobs and maintain complete profiles and documents.</li>
+                            <li>Move candidates through pipeline stages using Kanban / pipeline views
+                                (<code>/modules/pipeline.php</code>).</li>
+                            <li>Schedule interviews using the interview calendar and update outcomes in candidate
+                                profiles.</li>
+                            <li>Collaborate with Team Lead and Senior TL on shortlisted candidates and client feedback.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="role-card" style="border-top-color:#db2777;">
+                        <h4>🎓 Candidate – Self-service Application Journey</h4>
+                        <ul>
+                            <li>Access the Candidate Portal at <code>/pages/candidate-portal.php</code>.</li>
+                            <li>Browse open jobs shared for external viewing and apply to suitable positions.</li>
+                            <li>Create or update personal profile details (skills, experience, CTC expectations, etc.).
+                            </li>
+                            <li>Track application status across stages (e.g., Resume Screening → Interviews → Offer).
+                            </li>
+                            <li>Accept or decline interview invitations and see scheduled interview details.</li>
+                        </ul>
+                    </div>
+
+                    <div class="role-card" style="border-top-color:#0891b2;">
+                        <h4>🏦 Client – Requirement &amp; Feedback Loop</h4>
+                        <ul>
+                            <li>Login and open <code>/dashboard/client.php</code> to see their own open requirements and
+                                progress.</li>
+                            <li>Post new job requirements directly from the Client Dashboard.</li>
+                            <li>Review shortlisted candidates shared by the internal team.</li>
+                            <li>Provide feedback on each candidate (shortlist/reject, comments, compensation inputs).
+                            </li>
+                            <li>Track interview schedules, offers, and joining updates for their positions.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- File Structure -->
+            <section id="structure">
+                <div class="section-title">
+                    <div class="icon">📁</div> File Structure
+                </div>
+                <div class="card">
+                    <pre
+                        class="file-tree"><span class="dir">ats/</span>
+├── <span class="file">index.php</span>           <span class="comment">← Entry point, role-based redirect</span>
+├── <span class="file">login.php</span>           <span class="comment">← Glassmorphism login page</span>
+├── <span class="file">logout.php</span>
+├── <span class="file">demo.sql</span>            <span class="comment">← Full schema + demo data</span>
+├── <span class="file">documentation.html</span>  <span class="comment">← This file</span>
+│
+├── <span class="dir">config/</span>
+│   ├── <span class="file">config.php</span>      <span class="comment">← App constants, roles, bootstrap</span>
+│   └── <span class="file">database.php</span>    <span class="comment">← PDO singleton class</span>
+│
+├── <span class="dir">includes/</span>
+│   ├── <span class="file">auth.php</span>        <span class="comment">← Authentication functions</span>
+│   ├── <span class="file">helpers.php</span>     <span class="comment">← Sanitize, badges, json_response…</span>
+│   └── <span class="file">notifications.php</span><span class="comment">← Notification system</span>
+│
+├── <span class="dir">layouts/</span>
+│   ├── <span class="file">header.php</span>      <span class="comment">← App header with notif bell</span>
+│   ├── <span class="file">sidebar.php</span>     <span class="comment">← Role-aware sidebar nav</span>
+│   └── <span class="file">footer.php</span>      <span class="comment">← Chart.js + main.js</span>
+│
+├── <span class="dir">dashboard/</span>
+│   ├── <span class="file">admin.php</span>       <span class="comment">← Charts, leaderboard, activity</span>
+│   ├── <span class="file">bde.php</span>         <span class="comment">← Client portfolio + open jobs</span>
+│   ├── <span class="file">department.php</span>  <span class="comment">← Dept jobs + team leads</span>
+│   ├── <span class="file">seniortl.php</span>    <span class="comment">← Senior TL multi-team view + Verification Queue</span>
+│   ├── <span class="file">teamlead.php</span>    <span class="comment">← Assigned jobs + my recruiters</span>
+│   ├── <span class="file">recruiter.php</span>   <span class="comment">← Kanban pipeline + jobs</span>
+│   └── <span class="file">client.php</span>      <span class="comment">← Client Portal: Post reqs + track status</span>
+│
+├── <span class="dir">pages/</span>
+│   ├── <span class="file">clients.php</span>
+│   ├── <span class="file">jobs.php</span>
+│   ├── <span class="file">candidates.php</span>
+│   ├── <span class="file">candidate-detail.php</span>
+│   ├── <span class="file">candidate-portal.php</span><span class="comment">← Candidate self-service</span>
+│   ├── <span class="file">users.php</span>
+│   ├── <span class="file">departments.php</span>
+│   ├── <span class="file">reports.php</span>
+│   └── <span class="file">notifications.php</span>
+│
+├── <span class="dir">modules/</span>            <span class="comment">← AJAX endpoints (return JSON)</span>
+│   ├── <span class="file">candidates.php</span>
+│   ├── <span class="file">clients.php</span>
+│   ├── <span class="file">jobs.php</span>
+│   ├── <span class="file">pipeline.php</span>
+│   ├── <span class="file">users.php</span>
+│   ├── <span class="file">departments.php</span>
+│   └── <span class="file">notifications.php</span>
+│
+└── <span class="dir">assets/</span>
+    ├── <span class="dir">css/</span><span class="file">style.css</span>   <span class="comment">← Design system</span>
+    └── <span class="dir">js/</span><span class="file">main.js</span>    <span class="comment">← AJAX, toasts, modals, charts</span></pre>
+                </div>
+            </section>
+
+            <!-- Database -->
+            <section id="database">
+                <div class="section-title">
+                    <div class="icon">🗄️</div> Database Schema
+                </div>
+                <div class="card-grid">
+                    <?php $tables=[
+      ['users','Stores all system users with role, dept, password hash, active status'],
+      ['clients','Client companies managed by BDE users'],
+      ['departments','Internal departments, each with an optional head user'],
+      ['jobs','Job openings linked to a client and department'],
+      ['job_assignments','Maps jobs to a teamlead+recruiter pair'],
+      ['candidates','All candidate profiles with CTC, experience, source, stage'],
+      ['candidate_pipeline','Stage movement history with comments and interview dates'],
+      ['pipeline_stages','Master list of pipeline stages with color and ordering'],
+      ['notifications','Per-user notification messages with read status'],
+      ['activity_log','Audit trail of all key system actions'],
+      ['job_collaborations','Secure cross-department job sharing records'],
+    ]; ?>
+                    <?php foreach($tables as [$t,$d]): ?>
+                    <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px;">
+                        <div
+                            style="font-weight:700;font-size:13px;color:var(--primary);font-family:monospace;margin-bottom:4px;">
+                            <?=$t?>
+                        </div>
+                        <div style="font-size:12px;color:var(--muted);line-height:1.4;">
+                            <?=$d?>
+                        </div>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+            </section>
+
+            <!-- AJAX Modules -->
+            <section id="api">
+                <div class="section-title">
+                    <div class="icon">⚡</div> AJAX Modules
+                </div>
+                <div class="alert alert-info"><span>ℹ️</span><span>All modules accept <code>POST</code> requests and
+                        return <code>application/json</code> with <code>{"success": bool, "message": ""}</code>.</span>
+                </div>
+                <div class="card">
+                    <table class="cred-table">
+                        <thead>
+                            <tr>
+                                <th>Module</th>
+                                <th>URL</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>candidates</code></td>
+                                <td><code>/modules/candidates.php</code></td>
+                                <td><code>create</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>clients</code></td>
+                                <td><code>/modules/clients.php</code></td>
+                                <td><code>create</code>, <code>update</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>jobs</code></td>
+                                <td><code>/modules/jobs.php</code></td>
+                                <td><code>create</code>, <code>update</code>, <code>share</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>pipeline</code></td>
+                                <td><code>/modules/pipeline.php</code></td>
+                                <td><code>update_stage</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>users</code></td>
+                                <td><code>/modules/users.php</code></td>
+                                <td><code>create</code>, <code>update</code>, <code>toggle</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>departments</code></td>
+                                <td><code>/modules/departments.php</code></td>
+                                <td><code>create</code>, <code>update</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>notifications</code></td>
+                                <td><code>/modules/notifications.php</code></td>
+                                <td><code>mark_read</code>, <code>mark_all</code>, <code>count</code>, <code>list</code>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Tech Stack -->
+            <section id="tech">
+                <div class="section-title">
+                    <div class="icon">🛠️</div> Tech Stack
+                </div>
+                <div class="card-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">🐘</div>
+                        <div>
+                            <h4>PHP 8+</h4>
+                            <p>Backend language with PDO, sessions, password_hash, and prepared statements.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🐬</div>
+                        <div>
+                            <h4>MySQL 8</h4>
+                            <p>Relational database with 10 tables, foreign keys, and seed data.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🎨</div>
+                        <div>
+                            <h4>Vanilla CSS</h4>
+                            <p>Custom design system with CSS variables, glassmorphism, dark sidebar, and responsive
+                                grid.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">⚡</div>
+                        <div>
+                            <h4>Vanilla JS</h4>
+                            <p>Fetch API for AJAX, toast notifications, modal system, Chart.js integration.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🔡</div>
+                        <div>
+                            <h4>Select2.js</h4>
+                            <p>Advanced multi-select dropdowns with search, tagging, and checkbox visuals for superior
+                                user experience.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">👤</div>
+                        <div>
+                            <h4>Candidate Profiles</h4>
+                            <p>Comprehensive resume data, interview history, and multi-round feedback tracking.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📊</div>
+                        <div>
+                            <h4>Chart.js</h4>
+                            <p>Bar, line, and doughnut charts for admin and reports dashboards.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🔣</div>
+                        <div>
+                            <h4>Bootstrap Icons + Font Awesome</h4>
+                            <p>Icon sets used throughout the UI for nav, buttons, and badges.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer>
+                <strong>ATS Pro</strong> &nbsp;·&nbsp; Built with PHP, MySQL &amp; Vanilla JS &nbsp;·&nbsp; 2026
+                &nbsp;·&nbsp; Open at <a href="http://localhost/ats/">http://localhost/ats/</a>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        // Smooth scrolling + active nav link highlight
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function () {
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Highlight active section on scroll
+        const sections = document.querySelectorAll('section[id], div[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        window.addEventListener('scroll', () => {
+            let cur = '';
+            sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) cur = s.id; });
+            navLinks.forEach(l => {
+                l.classList.remove('active');
+                if (l.getAttribute('href') === '#' + cur) l.classList.add('active');
+            });
+        }, { passive: true });
+    </script>
+</body>
+
+</html>
